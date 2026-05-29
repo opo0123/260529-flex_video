@@ -1,0 +1,192 @@
+@import url("https://fonts.googleapis.com/css2?family=Alegreya+Sans+SC:wght@100&display=swap");
+* {
+  margin: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+}
+ul,
+ol,
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  outline: 0;
+}
+body {
+  height: 100vh;
+  background-color: #00641b;
+}
+main {
+  width: 100%;
+  height: 100vh;
+  background-color: #00641b;
+  display: flex;
+}
+main header {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  padding: 10vh 5vw;
+  display: flex;
+  align-content: space-between;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: #004611;
+}
+main header h1 {
+  display: flex;
+  flex-direction: column;
+  font-size: 0;
+  color: #fff;
+}
+main header h1 i {
+  font-size: 5vw;
+  margin-bottom: 1vh;
+}
+main header h1 span {
+  font-family: "arial";
+  font-size: 1.2vw;
+  font-weight: normal;
+  line-height: 1;
+}
+main header address {
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1.2;
+  font-size: 12px;
+  font-family: "arial";
+  color: #bbb;
+}
+main nav {
+  position: absolute;
+  right: 5vw;
+  top: 10vh;
+}
+main nav ul {
+  display: flex;
+}
+main nav ul li a {
+  font-size: 18px;
+  color: #bbb;
+  margin-right: 30px;
+}
+/* section */
+main section {
+  position: relative;
+  width: 80%;
+  height: 100%;
+  padding-top: 140px;
+  display: flex;
+  z-index: 1;
+}
+main section article {
+  position: relative;
+  flex: 1;
+  padding: 70px 40px 100px;
+  cursor: pointer;
+  /* 호버 X */
+  z-index: 1;
+  background-color: #ddfde5;
+  overflow: hidden;
+  opacity: 0.8;
+  transition:
+    flex 1s,
+    opacity 0.3s;
+}
+/* 호버 했을 때 왼쪽에 가상 패널 요소 생성*/
+main section article::before {
+  position: absolute;
+  top: 0;
+  /* 호버 전 article 왼쪽 바깥으로 */
+  left: -200px;
+  width: 80%;
+  height: 95%;
+  content: "";
+  display: block;
+  background-color: #7dcc92;
+  opacity: 0;
+  visibility: hidden;
+  transition: 1s;
+}
+main section article:hover {
+  flex: 1.5;
+  opacity: 1;
+  z-index: 2;
+}
+main section article:hover::before {
+  left: 0;
+  opacity: 1;
+  visibility: visible;
+}
+main section article .inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-between;
+}
+main section article .inner .txt {
+  width: 75%;
+}
+.txt h2 {
+  font-weight: normal;
+  font-size: 2vw;
+  line-height: 1;
+  font-family: "Alegreya Sans SC";
+  margin-bottom: 40px;
+  padding-top: 70px;
+  transition: 1s;
+}
+.txt h2::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-top: 20px;
+  transition: 1.5s;
+  background-color: #eeff00;
+}
+.txt p {
+  font-size: 14px;
+  line-height: 1.4;
+  font-family: "arial";
+  color: #333;
+}
+article:hover .txt h2 {
+  font-size: 5vw;
+  font-weight: bold;
+  padding-top: 0;
+  color: #eafdef;
+}
+article:hover .txt h2::after {
+  width: 120px;
+  background-color: #f8ff91;
+}
+article .inner figure {
+  position: relative;
+  width: 100%;
+  height: 15vh;
+  background-color: #777;
+  /* 왼쪽 기준으로 변형되도록 중심축 변경 */
+  transform-origin: left center;
+  box-shadow: 5px 5px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  /* 영상박스 채도 낮춤 */
+  filter: saturate(5%);
+  transition: 1s;
+}
+article .inner figure video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+article:hover .inner figure {
+    height: 25vh;
+    filter: saturate(120%);
+}
+main aside {
+  display: none;
+}
